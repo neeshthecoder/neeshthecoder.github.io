@@ -306,6 +306,7 @@
     transform: translate(-50%, -50%) scale(var(--frame-scale, 1));
     transform-origin: center;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-rows: auto minmax(0, 1fr); /* rows can never outgrow the 880px frame */
     column-gap: var(--space-10);
   }
 
@@ -314,8 +315,19 @@
   .now,
   .projects .ps-card__body { font-size: 19px; }
 
-  .projects .ps-card__label { font-size: 18px; }
-  .projects .ps-card { width: 220px; min-height: 260px; }
+  /* Projects: a compact row of three small tiles that always fits under the intro, so the links stay
+     reachable and the frame never grows (which would stretch the animation column). */
+  .projects { overflow: visible; }
+  .projects .ps-card {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 0;
+    padding: 12px var(--space-4);
+    gap: var(--space-2);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+  .projects .ps-card__label { font-size: 12px; letter-spacing: 0.06em; color: var(--ink-muted); }
+  .projects .ps-card__body { font-size: 16px; }
   .intro { padding-top: 52px; }
 
   .site-name { grid-column: 1; grid-row: 1; }
