@@ -331,3 +331,15 @@
     contain: size; /* flow.js resizes the canvas bitmap; this keeps that from ever growing the page */
   }
 }
+
+/* Hidden YouTube player that backs the "Listening to" controls (kept at the API's 200px minimum, off-screen). */
+.now__yt {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
