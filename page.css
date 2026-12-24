@@ -61,16 +61,17 @@
   font-size: clamp(16px, 0.9rem + 0.35vw, 19px);
 }
 
-/* Company logos sit inline in the bio. Heights are set so each logo's lettering roughly matches the
-   body text's cap height; vertical-align lines the logo's own text baseline up with the sentence. */
+/* Company logos sit inline in the bio without changing the line spacing. Each logo's lettering lines up
+   on the text baseline; negative margins keep the parts that stick out (the NSS icon square) out of the
+   line-height math, so every line in the paragraph stays the same height. */
 .intro__logo {
   display: inline-block;
   width: auto;
 }
-.intro__logo--nss { height: 1.45em; vertical-align: -0.36em; margin: -0.2em 0; }
-/* The EY beam rises well above the lettering; the negative top margin lets it sit in the line gap
-   instead of pushing the line down. */
-.intro__logo--eyp { height: 2em; vertical-align: -0.02em; margin-top: -0.2em; }
+/* nss-logo.png: 80px tall, lettering baseline at 57px, so 29% of the image sits below the baseline. */
+.intro__logo--nss { height: 1.3em; vertical-align: -0.377em; margin: -0.1em 0.05em -0.1em 0.1em; }
+/* eyp-logo.png: wordmark only (no beam), baseline at the bottom edge. */
+.intro__logo--eyp { height: 0.9em; vertical-align: -0.02em; margin: 0 0.05em; }
 /* Dark theme: the NSS logo is black-on-white, so invert it. EY gets its own light-lettered file via <picture>. */
 @media (prefers-color-scheme: dark) {
   .intro__logo--nss { filter: invert(1); }
