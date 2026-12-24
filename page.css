@@ -68,8 +68,8 @@
   display: inline-block;
   width: auto;
 }
-/* nss-logo.png: 80px tall, lettering baseline at 57px, so 29% of the image sits below the baseline. */
-.intro__logo--nss { height: 1.3em; vertical-align: -0.377em; margin: -0.1em 0.05em -0.1em 0.1em; }
+/* nss-logo.png: wordmark only, 46px tall, baseline at 35px. Sized so its capitals match the body text's. */
+.intro__logo--nss { height: 0.98em; vertical-align: -0.235em; margin: 0 0.02em 0 0.04em; }
 /* eyp-logo.png: wordmark only (no beam), baseline at the bottom edge. */
 .intro__logo--eyp { height: 0.9em; vertical-align: -0.02em; margin: 0 0.05em; }
 /* Dark theme: the NSS logo is black-on-white, so invert it. EY gets its own light-lettered file via <picture>. */
