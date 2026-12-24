@@ -61,6 +61,21 @@
   font-size: clamp(16px, 0.9rem + 0.35vw, 19px);
 }
 
+/* Company logos sit inline in the bio. Heights are set so each logo's lettering roughly matches the
+   body text's cap height; vertical-align lines the logo's own text baseline up with the sentence. */
+.intro__logo {
+  display: inline-block;
+  width: auto;
+}
+.intro__logo--nss { height: 1.45em; vertical-align: -0.36em; margin: -0.2em 0; }
+/* The EY beam rises well above the lettering; the negative top margin lets it sit in the line gap
+   instead of pushing the line down. */
+.intro__logo--eyp { height: 2em; vertical-align: -0.02em; margin-top: -0.2em; }
+/* Dark theme: the NSS logo is black-on-white, so invert it. EY gets its own light-lettered file via <picture>. */
+@media (prefers-color-scheme: dark) {
+  .intro__logo--nss { filter: invert(1); }
+}
+
 /* Paragraph and the "now" list stay together at the top of the intro column. */
 .intro__top {
   display: flex;
@@ -315,7 +330,7 @@
   .now,
   .projects .ps-card__body { font-size: 19px; }
 
-  /* Projects: a compact row of three small tiles that always fits under the intro, so the links stay
+  /* Projects: a compact row of small tiles that always fits under the intro, so the links stay
      reachable and the frame never grows (which would stretch the animation column). */
   .projects { overflow: visible; }
   .projects .ps-card {
