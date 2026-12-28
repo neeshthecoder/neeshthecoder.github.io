@@ -297,9 +297,14 @@
   border-radius: var(--radius-sm);
 }
 
-/* Jellyfish animation (jellyfish.js): hidden on narrow screens. */
+/* Jellyfish animation (jellyfish-imprint.js): hidden on narrow screens. */
 .jelly {
   display: none;
+}
+
+/* The script draws in near-white; flip it on the light theme so it shows on white paper. */
+@media not (prefers-color-scheme: dark) {
+  .jelly { filter: invert(1); }
 }
 
 /* Desktop and landscape tablets: one fixed 1600×880 frame, laid out once and scaled evenly
@@ -356,7 +361,7 @@
     width: 100%;
     height: 100%;
     min-height: 0;
-    contain: size; /* jellyfish.js resizes the canvas bitmap; this keeps that from ever growing the page */
+    contain: size; /* jellyfish-imprint.js resizes the canvas bitmap; this keeps that from ever growing the page */
   }
 }
 
